@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โลกของเรา: การเดินทางเชิงโต้ตอบ | Our Planet: An Interactive Journey</title>
+    <meta name="description" content="ร่วมเดินทางและสำรวจโลกของเราผ่านเว็บไซต์เชิงโต้ตอบ เรียนรู้โครงสร้างชั้นบรรยากาศ โครงสร้างภายในโลก ทำแบบทดสอบความรู้ และคำนวณผลกระทบต่อสิ่งแวดล้อมของคุณ">
+    <meta name="keywords" content="โลก, โครงสร้างโลก, ชั้นบรรยากาศ, เกมตอบคำถามโลก, คาร์บอนฟุตพริ้นท์, รักษ์โลก, Earth, Interactive Earth, Earth Layers">
+    <meta name="author" content="Antigravity Earth Explorer">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Starry Background Canvas/Container -->
+    <div class="space-bg">
+        <div class="stars-layer-1"></div>
+        <div class="stars-layer-2"></div>
+        <div class="stars-layer-3"></div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="header" id="main-header">
+        <div class="nav-container">
+            <a href="#" class="logo" id="nav-logo">
+                <i class="fa-solid fa-earth-asia logo-icon"></i>
+                <span class="logo-text">TERRA<span class="cyan-text">EXPLORER</span></span>
+            </a>
+            
+            <nav class="navbar" id="main-navbar">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#hero" class="nav-link active">หน้าแรก</a></li>
+                    <li class="nav-item"><a href="#layers" class="nav-link">โครงสร้างโลก</a></li>
+                    <li class="nav-item"><a href="#spheres" class="nav-link">ระบบทั้ง 4 ของโลก</a></li>
+                    <li class="nav-item"><a href="#quiz" class="nav-link">เกมตอบคำถาม</a></li>
+                    <li class="nav-item"><a href="#calculator" class="nav-link">คำนวณรักษ์โลก</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="btn-icon" aria-label="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button id="mobile-nav-toggle" class="btn-icon mobile-toggle" aria-label="Open Mobile Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section: Hero -->
+        <section id="hero" class="hero-section">
+            <div class="section-container hero-grid">
+                <div class="hero-content">
+                    <div class="badge" id="hero-badge">🚀 ท่องอวกาศเพื่อรู้จักโลก</div>
+                    <h1 class="hero-title" id="hero-main-title">
+                        โลกของเรา <br>
+                        <span class="gradient-text">การเดินทางเชิงโต้ตอบ</span>
+                    </h1>
+                    <p class="hero-description" id="hero-desc">
+                        ร่วมค้นหาความลับของดาวเคราะห์สีน้ำเงินดวงเดียวในระบบสุริยะที่มีชีวิตอยู่ สำรวจลึกเข้าไปในแกนกลางอันร้อนระอุ ขึ้นไปสัมผัสชั้นบรรยากาศที่ห่อหุ้ม และทดสอบระดับการช่วยปกป้องสิ่งแวดล้อมของคุณไปพร้อมกัน
+                    </p>
+                    <div class="hero-cta-group">
+                        <a href="#layers" class="btn btn-primary" id="btn-explore-layers">เริ่มสำรวจเลย <i class="fa-solid fa-compass"></i></a>
+                        <a href="#quiz" class="btn btn-outline" id="btn-play-quiz">เล่นควิซ <i class="fa-solid fa-gamepad"></i></a>
+                    </div>
+                    
+                    <div class="hero-stats" id="hero-stats-panel">
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-age">4.54 พันล้านปี</span>
+                            <span class="stat-label">อายุของโลก</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-dist">149.6 ล้าน กม.</span>
+                            <span class="stat-label">ระยะห่างจากดวงอาทิตย์</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="stat-temp">15°C (เฉลี่ย)</span>
+                            <span class="stat-label">อุณหภูมิพื้นผิว</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="globe-wrapper">
+                        <!-- Holographic Globe Rings -->
+                        <div class="orbit-ring ring-1"></div>
+                        <div class="orbit-ring ring-2"></div>
+                        <div class="orbit-ring ring-3"></div>
+                        
+                        <!-- Spinning Earth Canvas/Element -->
+                        <div class="globe-container" id="interactive-globe">
+                            <div class="globe-sphere">
+                                <div class="globe-map"></div>
+                                <div class="globe-atmosphere"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating Data Cards -->
+                        <div class="info-card floating-card-1">
+                            <i class="fa-solid fa-wind blue-text"></i>
+                            <div>
+                                <h4>ชั้นบรรยากาศ</h4>
+                                <p>ไนโตรเจน 78% | ออกซิเจน 21%</p>
+                            </div>
+                        </div>
+                        <div class="info-card floating-card-2">
+                            <i class="fa-solid fa-water cyan-text"></i>
+                            <div>
+                                <h4>มหาสมุทร</h4>
+                                <p>ปกคลุมผิวโลก 70.8%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Earth Layers -->
+        <section id="layers" class="layers-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">โครงสร้างภายในของโลก</h2>
+                    <p class="section-subtitle">ผ่าโลกออกเป็น 4 ชั้นหลัก เพื่อสำรวจสิ่งที่เราไม่สามารถมองเห็นได้ด้วยตาเปล่าใต้ฝ่าเท้าของเรา</p>
+                </div>
+
+                <div class="layers-grid">
+                    <div class="layers-visual">
+                        <!-- Earth Cross Section Interactive SVG Diagram -->
+                        <div class="svg-container">
+                            <svg viewBox="0 0 500 500" class="earth-cross-svg" id="earth-layers-svg">
+                                <!-- Background Circle Glow -->
+                                <circle cx="250" cy="250" r="230" fill="url(#space-glow)" opacity="0.3" />
+                                
+                                <!-- Atmospheric Layer (outer boundary glow) -->
+                                <circle cx="250" cy="250" r="225" stroke="rgba(0, 242, 254, 0.4)" stroke-width="4" fill="none" class="svg-atmosphere-glow" />
+
+                                <!-- Definitions for Gradients -->
+                                <defs>
+                                    <radialGradient id="space-glow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#00f2fe" stop-opacity="0.8"/>
+                                        <stop offset="100%" stop-color="#080710" stop-opacity="0"/>
+                                    </radialGradient>
+                                    
+                                    <!-- Inner Core Gradient -->
+                                    <radialGradient id="inner-core-grad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#ffffff"/>
+                                        <stop offset="60%" stop-color="#ffea79"/>
+                                        <stop offset="100%" stop-color="#ffb300"/>
+                                    </radialGradient>
+
+                                    <!-- Outer Core Gradient -->
+                                    <radialGradient id="outer-core-grad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="70%" stop-color="#ffb300"/>
+                                        <stop offset="90%" stop-color="#ff7b00"/>
+                                        <stop offset="100%" stop-color="#ff4500"/>
+                                    </radialGradient>
+
+                                    <!-- Mantle Gradient -->
+                                    <radialGradient id="mantle-grad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="85%" stop-color="#ff4500"/>
+                                        <stop offset="95%" stop-color="#cc1100"/>
+                                        <stop offset="100%" stop-color="#550000"/>
+                                    </radialGradient>
+                                </defs>
+
+                                <!-- Interactive Groups -->
+                                <!-- 1. Crust Layer -->
+                                <g class="svg-layer-group active" data-layer="crust" id="svg-group-crust">
+                                    <circle cx="250" cy="250" r="220" fill="#2d1c00" stroke="#00f2fe" stroke-width="2" />
+                                    <!-- Oceans and Continents Stylized on the Crust border -->
+                                    <path d="M 100,250 A 150,150 0 0,1 400,250" fill="none" stroke="#228b22" stroke-width="6" opacity="0.7" />
+                                    <path d="M 60,200 A 170,170 0 0,1 200,80" fill="none" stroke="#228b22" stroke-width="5" opacity="0.7" />
+                                    <circle cx="250" cy="250" r="220" fill="none" stroke="#4facfe" stroke-width="4" />
+                                </g>
+
+                                <!-- 2. Mantle Layer -->
+                                <g class="svg-layer-group" data-layer="mantle" id="svg-group-mantle">
+                                    <circle cx="250" cy="250" r="200" fill="url(#mantle-grad)" stroke="#ff4500" stroke-width="1.5" />
+                                </g>
+
+                                <!-- 3. Outer Core Layer -->
+                                <g class="svg-layer-group" data-layer="outer-core" id="svg-group-outer-core">
+                                    <circle cx="250" cy="250" r="120" fill="url(#outer-core-grad)" stroke="#ffb300" stroke-width="1.5" />
+                                </g>
+
+                                <!-- 4. Inner Core Layer -->
+                                <g class="svg-layer-group" data-layer="inner-core" id="svg-group-inner-core">
+                                    <circle cx="250" cy="250" r="50" fill="url(#inner-core-grad)" stroke="#ffffff" stroke-width="2" class="pulse-core" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="visual-tip">💡 คลิกที่แต่ละชั้นของภาพเพื่อดูข้อมูล</div>
+                    </div>
+
+                    <div class="layers-info-panel">
+                        <!-- Navigation tabs for layers -->
+                        <div class="layer-selector" role="tablist">
+                            <button class="layer-btn active" data-layer="crust" role="tab" aria-selected="true" id="tab-crust">เปลือกโลก (Crust)</button>
+                            <button class="layer-btn" data-layer="mantle" role="tab" aria-selected="false" id="tab-mantle">เนื้อโลก (Mantle)</button>
+                            <button class="layer-btn" data-layer="outer-core" role="tab" aria-selected="false" id="tab-outer-core">แกนโลกชั้นนอก (Outer Core)</button>
+                            <button class="layer-btn" data-layer="inner-core" role="tab" aria-selected="false" id="tab-inner-core">แกนโลกชั้นใน (Inner Core)</button>
+                        </div>
+
+                        <!-- Info Cards (Dynamically shown based on selected tab) -->
+                        <div class="layer-info-card active" id="card-crust">
+                            <div class="card-header">
+                                <span class="layer-depth-badge"><i class="fa-solid fa-ruler-vertical"></i> ลึก 5 - 70 กม.</span>
+                                <h3>เปลือกโลก (Crust)</h3>
+                            </div>
+                            <div class="layer-stats-row">
+                                <div class="layer-stat">
+                                    <span class="stat-title">อุณหภูมิ</span>
+                                    <span class="stat-value">สูงสุด ~1,000°C</span>
+                                </div>
+                                <div class="layer-stat">
+                                    <span class="stat-title">สถานะ</span>
+                                    <span class="stat-value">ของแข็ง</span>
+                                </div>
+                                <div class="layer-stat">
+                                    <span class="stat-title">องค์ประกอบหลัก</span>
+                                    <span class="stat-value">หินแกรนิต, หินบะซอลต์</span>
+                                </div>
+                            </div>
+                            <p class="layer-desc">
+                                เปลือกโลกเป็นชั้นนอกสุดที่เป็นของแข็งหนาตั้งแต่ 5 กิโลเมตรใต้ก้นมหาสมุทร (เปลือกโลกมหาสมุทร) ไปจนถึง 70 กิโลเมตรในแถบเทือกเขาสูง (เปลือกโลกทวีป) นี่คือส่วนที่มนุษย์ สิ่งมีชีวิต และระบบนิเวศทั้งหมดอาศัยอยู่ คิดเป็นปริมาตรเพียงไม่ถึง 1% ของโลกเท่านั้น
+                            </p>
+                            <div class="layer-fun-fact">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <span><strong>เกร็ดความรู้:</strong> หากนำโลกมาเปรียบเทียบกับผลแอปเปิ้ล ชั้นเปลือกโลกจะมีความบางเท่ากับผิวของเปลือกแอปเปิ้ลเท่านั้นเอง!</span>
+                            </div>
+                        </div>
+
+                        <div class="layer-info-card" id="card-mantle">
+                            <div class="card-header">
+                                <span class="layer-depth-badge"><i class="fa-solid fa-ruler-vertical"></i> ลึก ~2,890 กม.</span>
+                                <h3>เนื้อโลก (Mantle)</h3>
+                            </div>
+                            <div class="layer-stats-row">
+                                <div class="layer-stat">
+                                    <span class="stat-title">อุณหภูมิ</span>
+                                    <span class="stat-value">1,000°C - 3,700°C</span>
+                                </div>
+                                <div class="layer-stat">
+                                    <span class="stat-title">สถานะ</span>
+                                    <span class="stat-value">กึ่งของแข็ง/หินหนืด</span>
+                                </div>
+                                <div class="layer-stat">
+                                    <span class="stat-title">องค์ประกอบหลัก</span>
+                                    <span class="stat-value">เหล็ก, แมกนีเซียม, ซิลิเกต</span>
+                                </div>
+                            </div>
+                            <p class="layer-desc">
+                                เนื้อโลกเป็นชั้นที่หนาที่สุดและคิดเป็นปริมาตรถึง 84% ของโลก เนื้อโลกชั้นบนบางส่วนมีลักษณะเป็นหินละลายอุณหภูมิสูง (เนื้อโลกอ่อน หรือ Asthenosphere) ซึ่งเกิดกระแสหมุนเวียนความร้อน (Convection Currents) คล้ายของเหลวหนืดที่เคลื่อนที่อย่างช้าๆ ซึ่งเป็นพลังผลักดันให้เกิดแผ่นดินไหวและการเคลื่อนที่ของแผ่นเปลือกโลก
+                            </p>
+                            <div class="layer-fun-fact">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <span><strong>เกร็ดความรู้:</strong> แม้ว่าอุณหภูมิของเนื้อโลกจะสูงมากจนควรจะหลอมเหลวเป็นน้ำ แต่ความกดดันมหาศาลจากเบื้องบนบีบให้หินส่วนใหญ่ยังคงสถานะเกือบแข็งได้!</span>
+                            </div>
+                        </div>
+
+                        <div class="layer-info-card" id="card-outer-core">
+                            <div class="card-header">
+                                <span class="layer-depth-badge"><i class="fa-solid fa-ruler-vertical"></i> ลึก ~2,260 กม.</span>
+                                <h3>แกนโลกชั้นนอก (Outer Core)</h3>
+                            </div>
+                            <div class="layer-stats-row">
+                                <div class="layer-stat">
+                                    <span class="stat-title">อุณหภูมิ</span>
+                                    <span class="stat-value">3,700°C - 4,300°C</span>
+                                </div>
+                                <div class="layer-stat">
+                                    <span class="stat-title">สถานะ</span>
+                                    <span class="stat-value">ของเหลวร้อนจัด</span>
+                                </div>
+                                <div class="layer-stat">
+                                    <span class="stat-title">องค์ประกอบหลัก</span>
+                                    <span class="stat-value">เหล็กเหลว, นิกเกิลเหลว</span>
+                                </div>
+                            </div>
+                            <p class="layer-desc">
+                                แกนโลกชั้นนอกเป็นชั้นของโลหะเหลวร้อนจัดที่มีความเข้มข้นสูง การหมุนรอบตัวเองของโลกบวกกับความร้อนภายในทำให้เหล็กเหลวในชั้นนี้เกิดการหมุนวนอย่างสม่ำเสมอ กระบวนการเคลื่อนที่ของของเหลวนำไฟฟ้าดังกล่าว ก่อให้เกิดกระแสไฟฟ้าและสร้าง **สนามแม่เหล็กโลก (Geomagnetic Field)** ขึ้นมาปกป้องโลกจากลมสุริยะ
+                            </p>
+                            <div class="layer-fun-fact">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <span><strong>เกร็ดความรู้:</strong> หากไม่มีแกนโลกชั้นนอกคอยผลิตสนามแม่เหล็ก บรรยากาศของเราจะถูกพัดพาหายไปในอวกาศโดยลมสุริยะ และชีวิตบนโลกจะสูญสิ้นลงทันที!</span>
+                            </div>
+                        </div>
+
+                        <div class="layer-info-card" id="card-inner-core">
+                            <div class="card-header">
+                                <span class="layer-depth-badge"><i class="fa-solid fa-ruler-vertical"></i> รัศมี ~1,220 กม.</span>
+                                <h3>แกนโลกชั้นใน (Inner Core)</h3>
+                            </div>
+                            <div class="layer-stats-row">
+                                <div class="layer-stat">
+                                    <span class="stat-title">อุณหภูมิ</span>
+                                    <span class="stat-value">~5,400°C</span>
+                                </div>
+                                <div class="layer-stat">
+                                    <span class="stat-title">สถานะ</span>
+                                    <span class="stat-value">ของแข็งความหนาแน่นสูง</span>
+                                </div>
+                                <div class="layer-stat">
+                                    <span class="stat-title">องค์ประกอบหลัก</span>
+                                    <span class="stat-value">เหล็กแข็ง, นิกเกิล</span>
+                                </div>
+                            </div>
+                            <p class="layer-desc">
+                                แกนโลกชั้นในตั้งอยู่ ณ จุดศูนย์กลางของโลก เป็นลูกบอลโลหะที่มีขนาดใกล้เคียงกับดวงจันทร์ แม้ว่าจะมีอุณหภูมิสูงเทียบเท่ากับพื้นผิวของดวงอาทิตย์ (ประมาณ 5,400 องศาเซลเซียส) แต่ด้วยแรงกดดันมหาศาลกว่า 3.6 ล้านเท่าของบรรยากาศปกติ ทำให้เหล็กในแกนโลกชั้นนี้บีบตัวแน่นจนกลายเป็นของแข็งแทนที่จะละลาย
+                            </p>
+                            <div class="layer-fun-fact">
+                                <i class="fa-solid fa-lightbulb"></i>
+                                <span><strong>เกร็ดความรู้:</strong> แกนโลกชั้นในกำลังเติบโตอย่างช้าๆ โดยเหล็กจากแกนโลกชั้นนอกจะค่อยๆ เย็นตัวลงและตกผลึกเกาะติดเข้ากับแกนโลกชั้นในทีละน้อย</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: The Four Spheres -->
+        <section id="spheres" class="spheres-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">ระบบสิ่งแวดล้อมทั้ง 4 ของโลก (The Four Spheres)</h2>
+                    <p class="section-subtitle">โลกของเราขับเคลื่อนด้วย 4 ระบบหลักที่เกื้อหนุนเชื่อมโยงซึ่งกันและกันอย่างสมบูรณ์</p>
+                </div>
+
+                <!-- Spheres Grid Switcher -->
+                <div class="spheres-tabs" role="tablist">
+                    <button class="sphere-tab active" data-sphere="atmosphere" role="tab" aria-selected="true" id="tab-atmosphere">
+                        <i class="fa-solid fa-wind sphere-tab-icon"></i>
+                        <span>บรรยากาศภาค (Atmosphere)</span>
+                    </button>
+                    <button class="sphere-tab" data-sphere="hydrosphere" role="tab" aria-selected="false" id="tab-hydrosphere">
+                        <i class="fa-solid fa-water sphere-tab-icon"></i>
+                        <span>อุทกภาค (Hydrosphere)</span>
+                    </button>
+                    <button class="sphere-tab" data-sphere="biosphere" role="tab" aria-selected="false" id="tab-biosphere">
+                        <i class="fa-solid fa-leaf sphere-tab-icon"></i>
+                        <span>ชีวภาค (Biosphere)</span>
+                    </button>
+                    <button class="sphere-tab" data-sphere="geosphere" role="tab" aria-selected="false" id="tab-geosphere">
+                        <i class="fa-solid fa-mountain sphere-tab-icon"></i>
+                        <span>ธรณีภาค (Geosphere)</span>
+                    </button>
+                </div>
+
+                <div class="spheres-content-wrapper">
+                    <!-- Atmosphere Content -->
+                    <div class="sphere-content active" id="sphere-atmosphere">
+                        <div class="sphere-layout">
+                            <div class="sphere-text">
+                                <div class="sphere-icon-badge bg-blue"><i class="fa-solid fa-wind"></i> บรรยากาศภาค</div>
+                                <h3>ม่านแก๊สป้องกันภัยและหล่อเลี้ยงชีวิต</h3>
+                                <p class="sphere-desc-p">
+                                    <strong>ชั้นบรรยากาศ (Atmosphere)</strong> คือส่วนที่เป็นแก๊สและฝุ่นละอองที่ลอยอยู่รอบนอกห่อหุ้มพื้นโลกไว้ด้วยแรงดึงดูดของโลก ประกอบด้วยแก๊สไนโตรเจน 78% ออกซิเจน 21% อาร์กอน แก๊สคาร์บอนไดออกไซด์ และไอน้ำ ซึ่งแบ่งออกเป็น 5 ชั้นย่อยตามระดับความสูง (Troposphere, Stratosphere, Mesosphere, Thermosphere, Exosphere)
+                                </p>
+                                <ul class="sphere-benefits-list">
+                                    <li><i class="fa-solid fa-circle-check green-text"></i> ให้แก๊สออกซิเจนสำหรับหายใจ และแก๊สคาร์บอนไดออกไซด์สำหรับการสังเคราะห์แสงของพืช</li>
+                                    <li><i class="fa-solid fa-circle-check green-text"></i> ช่วยกรองรังสีที่เป็นอันตราย เช่น รังสีอัลตราไวโอเลต (UV) จากดวงอาทิตย์</li>
+                                    <li><i class="fa-solid fa-circle-check green-text"></i> กักเก็บและกระจายความร้อน ปรับอุณหภูมิไม่ให้โลกหนาวหรือร้อนเกินไป (สภาวะเรือนกระจกตามธรรมชาติ)</li>
+                                    <li><i class="fa-solid fa-circle-check green-text"></i> ป้องกันการพุ่งชนจากสะเก็ดดาวขนาดเล็กในอวกาศโดยการเผาไหม้ในชั้นมีโซสเฟียร์</li>
+                                </ul>
+                            </div>
+                            <div class="sphere-visual-card card-gradient-blue">
+                                <div class="custom-graphic atmosphere-graphic">
+                                    <!-- Atmosphere graphical presentation -->
+                                    <div class="atmosphere-layers">
+                                        <div class="a-layer level-5"><span>Exosphere (อวกาศ)</span></div>
+                                        <div class="a-layer level-4"><span>Thermosphere (แสงเหนือ)</span></div>
+                                        <div class="a-layer level-3"><span>Mesosphere (เผาไหม้สะเก็ดดาว)</span></div>
+                                        <div class="a-layer level-2"><span>Stratosphere (ชั้นโอโซน)</span></div>
+                                        <div class="a-layer level-1"><span>Troposphere (พายุ/เมฆ)</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hydrosphere Content -->
+                    <div class="sphere-content" id="sphere-hydrosphere">
+                        <div class="sphere-layout">
+                            <div class="sphere-text">
+                                <div class="sphere-icon-badge bg-cyan"><i class="fa-solid fa-water"></i> อุทกภาค</div>
+                                <h3>ระบบน้ำทุกรูปแบบที่หล่อเลี้ยงโลก</h3>
+                                <p class="sphere-desc-p">
+                                    <strong>อุทกภาค (Hydrosphere)</strong> ครอบคลุมปริมาณน้ำทั้งหมดของดาวเคราะห์โลก ไม่ว่าจะเป็นน้ำในสถานะของเหลว (มหาสมุทร, แม่น้ำ, แหล่งน้ำใต้ดิน) สถานะของแข็ง (ธารน้ำแข็ง, หิมะขั้วโลก) หรือสถานะแก๊ส (ไอน้ำในอากาศ) โลกถูกขนานนามว่า "ดาวเคราะห์สีน้ำเงิน" เพราะมีแหล่งน้ำปกคลุมพื้นที่ผิวโลกถึง 70.8%
+                                </p>
+                                <ul class="sphere-benefits-list">
+                                    <li><i class="fa-solid fa-circle-check green-text"></i> น้ำเค็มในมหาสมุทรกว่า 97.5% ของน้ำทั้งหมด เป็นบ้านของสิ่งมีชีวิตและช่วยสร้างออกซิเจนปริมาณมาก</li>
+                                    <li><i class="fa-solid fa-circle-check green-text"></i> น้ำจืด (มีเพียง 2.5%) ส่วนใหญ่อยู่ในรูปของธารน้ำแข็งและน้ำแข็งขั้วโลก และน้ำใต้ดินที่เป็นแหล่งน้ำดื่มน้ำใช้ของมนุษย์</li>
+                                    <li><i class="fa-solid fa-circle-check green-text"></i> เป็นตัวควบคุมภูมิอากาศของโลกโดยการดูดซับความร้อนจากดวงอาทิตย์และช่วยหมุนเวียนพลังงานผ่านกระแสน้ำในมหาสมุทร</li>
+                                </ul>
+                            </div>
+                            <div class="sphere-visual-card card-gradient-cyan">
+                                <div class="custom-graphic water-graphic">
+                                    <div class="water-chart">
+                                        <div class="water-slice saline">
+                                            <span class="slice-value">97.5%</span>
+                                            <span class="slice-label">น้ำเค็ม (มหาสมุทร)</span>
+                                        </div>
+                                        <div class="water-slice fresh">
+                                            <span class="slice-value">2.5%</span>
+                                            <span class="slice-label">น้ำจืด (ธารน้ำแข็ง/ใต้ดิน)</span>
+                                        </div>
+                                    </div>
+                                    <p class="chart-caption">การกระจายตัวของแหล่งน้ำทั้งหมดบนโลก</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biosphere Content -->
+                    <div class="sphere-content" id="sphere-biosphere">
+                        <div class="sphere-layout">
+                            <div class="sphere-text">
+                                <div class="sphere-icon-badge bg-green"><i class="fa-solid fa-leaf"></i> ชีวภาค</div>
+                                <h3>พื้นที่อาศัยและห่วงโซ่อาหารของสิ่งมีชีวิต</h3>
+                                <p class="sphere-desc-p">
+                                    <strong>ชีวภาค (Biosphere)</strong> คือขอบเขตอาณาบริเวณที่มีสิ่งมีชีวิตอาศัยอยู่ ตั้งแต่แบคทีเรียตัวจิ๋วไปจนถึงสัตว์ใหญ่ พืชพรรณ และมนุษย์ โดยพื้นที่นี้ทับซ้อนและพึ่งพาโครงสร้างของบรรยากาศภาค อุทกภาค และธรณีภาค เพื่อการดำรงอยู่ อาณาจักรชีวิตแผ่ขยายตั้งแต่ก้นมหาสมุทรที่ลึกที่สุดไปจนถึงยอดเขาสูงหลายพันเมตร
+                                </p>
+                                <ul class="sphere-benefits-list">
+                                    <li><i class="fa-solid fa-circle-check green-text"></i> ความหลากหลายทางชีวภาพ (Biodiversity) ก่อให้เกิดสมดุลของระบบนิเวศและห่วงโซ่อาหาร</li>
+                                    <li><i class="fa-solid fa-circle-check green-text"></i> พืชและจุลชีพสร้างก๊าซออกซิเจนผ่านกระบวนการสังเคราะห์แสงและช่วยรักษาระดับก๊าซคาร์บอนไดออกไซด์ในชั้นบรรยากาศ</li>
+                                    <li><i class="fa-solid fa-circle-check green-text"></i> การย่อยสลายอินทรียสารช่วยเพิ่มสารอาหารกลับคืนสู่ดินและแหล่งน้ำ สร้างความอุดมสมบูรณ์</li>
+                                </ul>
+                            </div>
+                            <div class="sphere-visual-card card-gradient-green">
+                                <div class="custom-graphic biosphere-graphic">
+                                    <div class="eco-circle">
+                                        <div class="eco-node node-sun"><i class="fa-solid fa-sun text-yellow"></i><span>ดวงอาทิตย์</span></div>
+                                        <div class="eco-arrows">
+                                            <i class="fa-solid fa-arrow-down arrow-1"></i>
+                                        </div>
+                                        <div class="eco-node node-producer"><i class="fa-solid fa-seedling text-light-green"></i><span>ผู้ผลิต (พืช)</span></div>
+                                        <div class="eco-arrows">
+                                            <i class="fa-solid fa-arrow-down arrow-2"></i>
+                                        </div>
+                                        <div class="eco-node node-consumer"><i class="fa-solid fa-paw text-orange"></i><span>ผู้บริโภค (สัตว์)</span></div>
+                                        <div class="eco-arrows">
+                                            <i class="fa-solid fa-arrow-down arrow-3"></i>
+                                        </div>
+                                        <div class="eco-node node-decomposer"><i class="fa-solid fa-bacteria text-cyan"></i><span>ผู้ย่อยสลาย</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Geosphere Content -->
+                    <div class="sphere-content" id="sphere-geosphere">
+                        <div class="sphere-layout">
+                            <div class="sphere-text">
+                                <div class="sphere-icon-badge bg-orange"><i class="fa-solid fa-mountain"></i> ธรณีภาค</div>
+                                <h3>โครงสร้างหิน ดิน และแร่ธาตุที่เป็นฐานราก</h3>
+                                <p class="sphere-desc-p">
+                                    <strong>ธรณีภาค (Geosphere หรือ Lithosphere)</strong> หมายถึงส่วนที่เป็นของแข็งของโลกทั้งหมด รวมถึงหิน ดิน แร่ธาตุ ภูเขา แผ่นเปลือกโลก และส่วนประกอบภายในโลกตั้งแต่เปลือกโลกไปจนถึงแก่นโลกชั้นใน เป็นพื้นที่ที่มีเสถียรภาพในการรองรับแหล่งน้ำ และเป็นแหล่งของสารอาหารและแร่ธาตุจำเป็นสำหรับสิ่งมีชีวิต
+                                </p>
+                                <ul class="sphere-benefits-list">
+                                    <li><i class="fa-solid fa-circle-check green-text"></i> ดินเป็นแหล่งที่อยู่และจุดยึดเกาะของรากพืช เป็นแหล่งกำเนิดอาหารหลักของโลก</li>
+                                    <li><i class="fa-solid fa-circle-check green-text"></i> แหล่งกักเก็บแร่ธาตุและพลังงานฟอสซิลที่สำคัญต่อเทคโนโลยีและการดำเนินชีวิตของมนุษย์</li>
+                                    <li><i class="fa-solid fa-circle-check green-text"></i> วัฏจักรของหินและการเคลื่อนที่ของแผ่นเปลือกโลกช่วยหมุนเวียนคาร์บอนและสารเคมีสำคัญกลับสู่โลก</li>
+                                </ul>
+                            </div>
+                            <div class="sphere-visual-card card-gradient-orange">
+                                <div class="custom-graphic geosphere-graphic">
+                                    <div class="rock-cycle">
+                                        <div class="rock-node type-1"><span>หินอัคนี (Igneous)</span></div>
+                                        <div class="cycle-path path-r"><i class="fa-solid fa-arrow-right"></i> ผุพัง/ทับถม</div>
+                                        <div class="rock-node type-2"><span>หินตะกอน (Sedimentary)</span></div>
+                                        <div class="cycle-path path-d"><i class="fa-solid fa-arrow-down"></i> แรงกดดัน/ความร้อน</div>
+                                        <div class="rock-node type-3"><span>หินแปร (Metamorphic)</span></div>
+                                        <div class="cycle-path path-u"><i class="fa-solid fa-arrow-up"></i> หลอมเหลว/เย็นตัว</div>
+                                    </div>
+                                    <p class="chart-caption">วัฏจักรหิน (Rock Cycle) ในระบบธรณีภาค</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Interactive Earth Quiz -->
+        <section id="quiz" class="quiz-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">เกมทดสอบความรู้เรื่องโลก</h2>
+                    <p class="section-subtitle">คุณรู้จักดาวเคราะห์บ้านเกิดของเราดีแค่ไหน? ลองมาทดสอบกับควิซ 5 ข้อเพื่อชิงตำแหน่ง "ผู้พิทักษ์โลก"!</p>
+                </div>
+
+                <div class="quiz-box glass-card" id="quiz-container">
+                    <!-- Quiz Start Screen -->
+                    <div id="quiz-start-screen" class="quiz-screen active">
+                        <div class="quiz-intro">
+                            <i class="fa-solid fa-ranking-star quiz-large-icon"></i>
+                            <h3>พร้อมหรือยังสำหรับการท้าทาย?</h3>
+                            <p>แบบทดสอบนี้ประกอบด้วยคำถามแบบเลือกตอบ 5 ข้อที่ครอบคลุมเนื้อหาเกี่ยวกับโครงสร้างโลก ชั้นบรรยากาศ และข้อมูลน่าทึ่งที่เราได้เรียนรู้มา</p>
+                            <button class="btn btn-primary" id="btn-start-quiz">เริ่มทำแบบทดสอบ <i class="fa-solid fa-play"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Play Screen -->
+                    <div id="quiz-play-screen" class="quiz-screen">
+                        <div class="quiz-header">
+                            <span class="question-progress" id="question-progress-text">คำถามที่ 1 จาก 5</span>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" id="quiz-progress-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="quiz-question-box">
+                            <h3 class="question-text" id="quiz-question-text">คำถามจะปรากฏที่นี่...</h3>
+                        </div>
+
+                        <div class="quiz-options-list" id="quiz-options-list">
+                            <!-- Options will be dynamically loaded here by JavaScript -->
+                        </div>
+
+                        <div class="quiz-footer">
+                            <div class="explanation-box hidden" id="quiz-explanation-box">
+                                <span class="exp-title"><i class="fa-solid fa-circle-info"></i> คำอธิบาย:</span>
+                                <p class="exp-text" id="quiz-explanation-text">เนื้อหาเฉลยจะปรากฏที่นี่...</p>
+                            </div>
+                            <button class="btn btn-primary hidden" id="btn-next-question">คำถามถัดไป <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Result Screen -->
+                    <div id="quiz-result-screen" class="quiz-screen">
+                        <div class="quiz-results">
+                            <div class="result-badge-wrapper" id="result-badge-container">
+                                <!-- Icon will change based on score -->
+                                <i class="fa-solid fa-award result-large-icon"></i>
+                            </div>
+                            <h3 class="result-title" id="quiz-result-title">ผลลัพธ์ของคุณ!</h3>
+                            <div class="score-display">
+                                <span class="score-num" id="quiz-score-num">0</span>
+                                <span class="score-total">/ 5 คะแนน</span>
+                            </div>
+                            <p class="result-feedback-text" id="quiz-result-feedback">ข้อความติชมผลคะแนนจะแสดงที่นี่...</p>
+                            
+                            <div class="result-actions">
+                                <button class="btn btn-primary" id="btn-restart-quiz">ลองใหม่อีกครั้ง <i class="fa-solid fa-rotate-left"></i></button>
+                                <a href="#calculator" class="btn btn-outline">ไปหน้าคำนวณรักษ์โลก <i class="fa-solid fa-calculator"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Eco-Footprint Calculator -->
+        <section id="calculator" class="calculator-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <h2 class="section-title">เครื่องคำนวณรักษ์โลก (Eco-Footprint Calculator)</h2>
+                    <p class="section-subtitle">ประเมินพฤติกรรมประจำวันของคุณเพื่อคำนวณคะแนนผลกระทบต่อสิ่งแวดล้อม และรับแนวทางแก้ไขเพื่อปกป้องโลก</p>
+                </div>
+
+                <div class="calculator-grid">
+                    <div class="calc-panel glass-card">
+                        <h3><i class="fa-solid fa-list-check"></i> ตรวจสอบพฤติกรรมประจำวันของคุณ</h3>
+                        <p class="calc-intro-p">เลือกข้อความที่คุณปฏิบัติจริงเป็นประจำเพื่อวิเคราะห์พฤติกรรม:</p>
+                        
+                        <form id="footprint-form" class="footprint-checklist">
+                            <label class="calc-checkbox-container">
+                                <input type="checkbox" name="habit" value="15" id="habit-plant-based">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">
+                                    <strong>กินอาหารมังสวิรัติ / พืชเป็นหลัก 1 มื้อขึ้นไป/วัน</strong>
+                                    <span class="subtext">การปศุสัตว์ปล่อยก๊าซเรือนกระจกมากถึง 14.5% ของการปล่อยทั้งหมด</span>
+                                </span>
+                            </label>
+
+                            <label class="calc-checkbox-container">
+                                <input type="checkbox" name="habit" value="10" id="habit-reusable">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">
+                                    <strong>ใช้ถุงผ้า แก้วน้ำ หรือกล่องอาหารส่วนตัว</strong>
+                                    <span class="subtext">หลีกเลี่ยงการใช้พลาสติกครั้งเดียวทิ้ง เพื่อลดขยะในมหาสมุทร</span>
+                                </span>
+                            </label>
+
+                            <label class="calc-checkbox-container">
+                                <input type="checkbox" name="habit" value="15" id="habit-unplug">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">
+                                    <strong>ปิดไฟและถอดปลั๊กเครื่องใช้ไฟฟ้าเมื่อเลิกใช้</strong>
+                                    <span class="subtext">ช่วยประหยัดพลังงานไฟฟ้ารวมและลดการเผาไหม้ถ่านหินเพื่อผลิตไฟ</span>
+                                </span>
+                            </label>
+
+                            <label class="calc-checkbox-container">
+                                <input type="checkbox" name="habit" value="20" id="habit-transport">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">
+                                    <strong>เดินทางด้วยระบบสาธารณะ เดิน หรือปั่นจักรยานแทนรถส่วนตัว</strong>
+                                    <span class="subtext">การเดินทางลดคาร์บอนช่วยลดก๊าซเสียอันดับหนึ่งในเขตเมือง</span>
+                                </span>
+                            </label>
+
+                            <label class="calc-checkbox-container">
+                                <input type="checkbox" name="habit" value="10" id="habit-waste">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">
+                                    <strong>คัดแยกขยะในบ้านอย่างถูกต้องก่อนทิ้ง</strong>
+                                    <span class="subtext">ช่วยให้นำพลาสติก/กระดาษไปรีไซเคิล และแยกขยะอินทรีย์ไปทำปุ๋ยได้</span>
+                                </span>
+                            </label>
+
+                            <label class="calc-checkbox-container">
+                                <input type="checkbox" name="habit" value="15" id="habit-ac">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">
+                                    <strong>ตั้งอุณหภูมิแอร์ 25-26 องศา หรือจำกัดการเปิดแอร์</strong>
+                                    <span class="subtext">การลดความเย็นของแอร์ลง 1 องศา ช่วยประหยัดค่าไฟและพลังงานได้ถึง 10%</span>
+                                </span>
+                            </label>
+
+                            <label class="calc-checkbox-container">
+                                <input type="checkbox" name="habit" value="15" id="habit-local">
+                                <span class="checkmark"></span>
+                                <span class="checkbox-text">
+                                    <strong>อุดหนุนและเลือกซื้อสินค้า/วัตถุดิบท้องถิ่น</strong>
+                                    <span class="subtext">ลดระยะทางการขนส่งขนย้าย ปริมาณน้ำมันและก๊าซคาร์บอนจากการขนส่ง</span>
+                                </span>
+                            </label>
+                        </form>
+                    </div>
+
+                    <div class="result-panel glass-card">
+                        <h3><i class="fa-solid fa-chart-pie"></i> การวิเคราะห์รักษ์โลก</h3>
+                        
+                        <div class="gauge-section">
+                            <div class="score-circle-outer">
+                                <div class="score-circle-inner">
+                                    <span class="calc-score-number" id="calc-score">0</span>
+                                    <span class="calc-score-label">เต็ม 100 คะแนน</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="rating-badge-container">
+                            <span class="rating-badge rating-poor active" id="badge-poor">
+                                <i class="fa-solid fa-triangle-exclamation"></i> ต้องปรับปรุง
+                            </span>
+                            <span class="rating-badge rating-good" id="badge-good">
+                                <i class="fa-solid fa-thumbs-up"></i> ดีใช้ได้
+                            </span>
+                            <span class="rating-badge rating-excellent" id="badge-excellent">
+                                <i class="fa-solid fa-seedling"></i> ยอดเยี่ยม
+                            </span>
+                        </div>
+
+                        <div class="eco-impact-summary">
+                            <div class="summary-stat">
+                                <i class="fa-solid fa-tree text-light-green font-2x"></i>
+                                <div>
+                                    <h4 id="calc-trees-offset">เทียบเท่าปลูกต้นไม้ 0 ต้น/ปี</h4>
+                                    <p>การดูดซับก๊าซคาร์บอนเทียบเท่าต่อปีตามสัดส่วนคะแนนของคุณ</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="calc-advice-box">
+                            <h4><i class="fa-solid fa-heart-pulse text-red"></i> ข้อเสนอแนะเพื่อช่วยปกป้องโลก:</h4>
+                            <ul class="advice-list" id="calc-advice-list">
+                                <li>กรุณาคลิกเลือกพฤติกรรมรักษ์โลกด้านซ้ายเพื่อดูคะแนนและข้อเสนอแนะสำหรับการลดคาร์บอนฟุตพริ้นท์ของคุณ!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="section-container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-earth-asia logo-icon"></i>
+                    <span class="logo-text">TERRA<span class="cyan-text">EXPLORER</span></span>
+                </a>
+                <p>สร้างความเข้าใจ ตระหนักรู้ และร่วมดูแลรักษาดาวเคราะห์สีน้ำเงินดวงเดียวอันเป็นบ้านเกิดของชีวิตทั้งหมดในจักรวาล</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-link" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-link" aria-label="Github"><i class="fa-brands fa-github"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>เมนูนำทาง</h4>
+                <ul>
+                    <li><a href="#hero">หน้าแรก</a></li>
+                    <li><a href="#layers">โครงสร้างภายในโลก</a></li>
+                    <li><a href="#spheres">ระบบสิ่งแวดล้อมทั้ง 4</a></li>
+                    <li><a href="#quiz">เกมตอบคำถาม</a></li>
+                    <li><a href="#calculator">คำนวณรักษ์โลก</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-quote">
+                <h4>ปกป้องบ้านของเรา</h4>
+                <blockquote>
+                    "เราไม่ได้สืบทอดโลกมาจากบรรพบุรุษ แต่เรายืมโลกมาจากลูกหลานของเราเพื่อส่งมอบต่ออย่างสมบูรณ์ที่สุด"
+                </blockquote>
+                <p class="quote-author">— สุภาษิตชนเผ่าพื้นเมืองอเมริกัน</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="section-container">
+                <p>&copy; 2026 TerraExplorer. พัฒนาขึ้นด้วย ❤️ เพื่อโลกที่ยั่งยืน</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
